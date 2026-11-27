@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; background: #0f0f1a; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    model-viewer { width: 100vw; height: 100vh; --poster-color: transparent; }
+    #status { position: absolute; bottom: 20px; color: #ff4da6; font-family: sans-serif; font-size: 16px; text-shadow: 0 0 10px #ff4da6; }
+  </style>
+</head>
+<body>
+  <!-- Realistic 3D Girl Avatar (ReadyPlayerMe GLB) -->
+  <model-viewer id="myra" 
+    src="https://models.readyplayer.me/64bfa15f0e72c63d7c3934a6.glb" 
+    camera-controls 
+    disable-zoom 
+    autoplay 
+    camera-orbit="0deg 85deg 1.5m" 
+     camera-target="0m 1.45m 0m">
+  </model-viewer>
+  <div id="status">Myra Listening... 💕</div>
+
+  <script>
+    const myra = document.getElementById('myra');
+    const statusText = document.getElementById('status');
+
+    // Sketchware se Emotion aur Movement control karne ka function
+    function setMyraState(emotion, text) {
+      statusText.innerText = text;
+      if(emotion === "angry") {
+        document.body.style.background = "#2a0808"; // Naraz hone par mood change
+        myra.cameraOrbit = "15deg 85deg 1.6m"; // Muh fer lena
+      } else if(emotion === "happy") {
+        document.body.style.background = "#1a0f2e";
+        myra.cameraOrbit = "0deg 85deg 1.4m"; // Paas aana
+      } else {
+        document.body.style.background = "#0f0f1a";
+        myra.cameraOrbit = "0deg 85deg 1.5m";
+      }
+    }
+  </script>
+</body>
+</html>
